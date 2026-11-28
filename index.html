@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Micro Mouse maze-solving robot project with an interactive BFS maze simulation.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Micro Mouse | Maze Solver Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">M</span><span>MICRO<span class="brand-accent">MOUSE</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a>
+        <a href="#working">Working</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#technology">Technology</a>
+        <a href="#documentation">Documentation</a>
+      </div>
+      <a class="nav-cta" href="#simulator">Try Simulation <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="container hero-content">
+        <div class="eyebrow"><span class="pulse"></span> ENGINEERING PROJECT · MAZE SOLVING</div>
+        <h1>Think fast.<br><span>Find the path.</span></h1>
+        <p class="hero-copy">Explore the world of Micro Mouse — a miniature autonomous maze-solving robot. Learn how a robot can map a maze, calculate a route, and reach its destination.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#simulator">Launch maze simulator <span>→</span></a>
+          <a class="button button-ghost" href="#overview">Explore project</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>01</strong><span>START</span></div>
+          <div><strong>02</strong><span>EXPLORE</span></div>
+          <div><strong>03</strong><span>SOLVE</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a maze and robot">
+        <div class="art-label">PATHFINDING SYSTEM <span>● LIVE CONCEPT</span></div>
+        <div class="mini-maze">
+          <i class="wall w1"></i><i class="wall w2"></i><i class="wall w3"></i><i class="wall w4"></i>
+          <i class="wall w5"></i><i class="wall w6"></i><i class="wall w7"></i><i class="wall w8"></i>
+          <div class="route"></div><div class="robot-icon">⌁</div><div class="goal-icon">◎</div>
+        </div>
+        <div class="art-bottom"><span>MAZE GRID</span><span>● ● ●</span><span>AUTONOMOUS NAVIGATION</span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="overview">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">01 / PROJECT OVERVIEW</div><h2>Small robot.<br><span>Big intelligence.</span></h2></div>
+        <p>A Micro Mouse is a small autonomous robot designed to solve a maze. It uses sensors to detect walls and a control algorithm to decide which direction to move.</p>
+      </div>
+      <div class="overview-cards">
+        <article class="info-card"><div class="card-icon">⌗</div><h3>Maze mapping</h3><p>The robot explores the maze and records information about walls, paths, and intersections.</p><span class="card-index">01</span></article>
+        <article class="info-card"><div class="card-icon">⌁</div><h3>Path planning</h3><p>An algorithm analyses the available routes and selects a path from the start to the goal.</p><span class="card-index">02</span></article>
+        <article class="info-card"><div class="card-icon">↗</div><h3>Autonomous movement</h3><p>The robot follows the selected route with minimal human intervention.</p><span class="card-index">03</span></article>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="working">
+      <div class="container">
+        <div class="section-heading light-heading">
+          <div><div class="eyebrow">02 / HOW IT WORKS</div><h2>From start<br>to <span>finish.</span></h2></div>
+          <p>A typical Micro Mouse system combines sensing, decision-making, and movement. This website demonstrates the pathfinding stage using a software simulation.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-number">01</div><div><h3>Sense</h3><p>Distance sensors detect nearby maze walls.</p></div><span>→</span></div>
+          <div class="step"><div class="step-number">02</div><div><h3>Map</h3><p>The controller stores explored cells and wall information.</p></div><span>→</span></div>
+          <div class="step"><div class="step-number">03</div><div><h3>Calculate</h3><p>A pathfinding algorithm searches for a route to the goal.</p></div><span>→</span></div>
+          <div class="step"><div class="step-number">04</div><div><h3>Move</h3><p>Motors drive the robot along the chosen path.</p></div><span>✓</span></div>
+        </div>
+        <p class="note"><strong>Project scope:</strong> This GitHub project is a browser-based educational simulation. It does not control a physical robot or connect to electronic components.</p>
+      </div>
+    </section>
+
+    <section class="section container simulator-section" id="simulator">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">03 / INTERACTIVE DEMO</div><h2>Let the mouse<br><span>solve the maze.</span></h2></div>
+        <p>Choose a maze and run the solver. The simulation uses Breadth-First Search (BFS) to find a shortest path through the open cells.</p>
+      </div>
+      <div class="simulator-panel">
+        <div class="sim-topbar">
+          <div><span class="live-dot"></span><strong>MAZE SIMULATOR</strong><small> BROWSER MODE</small></div>
+          <div class="sim-status" id="statusText">READY TO RUN</div>
+        </div>
+        <div class="sim-layout">
+          <div class="maze-wrap">
+            <div class="maze-caption"><span>START <b class="start-key">S</b></span><span>GOAL <b class="goal-key">G</b></span><span>WALL <b class="wall-key"></b></span><span>PATH <b class="path-key"></b></span></div>
+            <div id="maze" class="maze" role="img" aria-label="Interactive maze grid"></div>
+          </div>
+          <aside class="sim-controls">
+            <div class="control-block">
+              <label for="mazeSelect">SELECT MAZE</label>
+              <select id="mazeSelect">
+                <option value="classic">Classic maze</option>
+                <option value="open">Open maze</option>
+                <option value="challenge">Challenge maze</option>
+              </select>
+            </div>
+            <div class="control-block">
+              <label for="speedRange">ANIMATION SPEED <span id="speedValue">Normal</span></label>
+              <input id="speedRange" type="range" min="1" max="3" value="2">
+              <div class="range-labels"><span>Slow</span><span>Fast</span></div>
+            </div>
+            <button class="button button-primary full-button" id="solveBtn">▶ Solve maze</button>
+            <button class="button button-outline full-button" id="resetBtn">↺ Reset simulation</button>
+            <div class="metrics">
+              <div><span>PATH LENGTH</span><strong id="pathLength">—</strong></div>
+              <div><span>CELLS VISITED</span><strong id="visitedCount">0</strong></div>
+            </div>
+            <p class="sim-hint" id="simHint">Press “Solve maze” to start the BFS algorithm.</p>
+          </aside>
+        </div>
+        <div class="sim-footer"><span><i class="legend-dot explored"></i> Explored</span><span><i class="legend-dot solution"></i> Shortest path</span><span><i class="legend-dot mouse"></i> Mouse position</span><span class="sim-footer-note">Simulation only · No hardware connected</span></div>
+      </div>
+    </section>
+
+    <section class="section technology-section" id="technology">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow dark-eyebrow">04 / ENGINEERING CONCEPTS</div><h2>What makes it<br><span>work?</span></h2></div>
+          <p>These are common concepts used in physical Micro Mouse robots. They are explained here for learning; they are not implemented as hardware in this simulation.</p>
+        </div>
+        <div class="tech-grid">
+          <article class="tech-item"><span>01</span><div><h3>Distance sensors</h3><p>Detect walls and estimate the distance to nearby obstacles.</p></div><b>◉</b></article>
+          <article class="tech-item"><span>02</span><div><h3>Microcontroller</h3><p>Processes sensor information and executes the navigation algorithm.</p></div><b>⌘</b></article>
+          <article class="tech-item"><span>03</span><div><h3>Drive motors</h3><p>Provide movement and help the robot turn at maze intersections.</p></div><b>⚙</b></article>
+          <article class="tech-item"><span>04</span><div><h3>Pathfinding algorithm</h3><p>Finds a route through the maze. This demo uses BFS on a grid.</p></div><b>⌁</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="documentation">
+      <div class="container doc-layout">
+        <div><div class="eyebrow">05 / PROJECT DOCUMENTATION</div><h2>Built to learn.<br><span>Made to explore.</span></h2><p class="doc-copy">Use this project as a starting point for learning robotics concepts, maze-solving logic, and front-end web development.</p></div>
+        <div class="doc-list">
+          <a href="README.md" target="_blank"><span>01</span><div><strong>Project README</strong><small>Overview, features, algorithm, and setup</small></div><b>↗</b></a>
+          <a href="script.js" target="_blank"><span>02</span><div><strong>Simulation source code</strong><small>Maze data and BFS pathfinding</small></div><b>↗</b></a>
+          <a href="style.css" target="_blank"><span>03</span><div><strong>Website styling</strong><small>Responsive layout and visual theme</small></div><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">M</span><span>MICRO<span class="brand-accent">MOUSE</span></span></a><p>Educational maze-solving robot simulation.</p><a href="#home">Back to top ↑</a></div>
+    <div class="container copyright">© <span id="year"></span> Micro Mouse Project · Created for educational purposes.</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
